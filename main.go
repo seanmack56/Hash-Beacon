@@ -21,9 +21,12 @@ import (
 var TargetExtensions = map[string]bool{
 	".jpg": true, ".jpeg": true, ".png": true,
 	".mp4": true, ".avi": true, ".mkv": true,
+	".mov":true, ".WebM": true, ".WebP":true,
+	".svg": true, ".gif": true, ".HEIC": true,
+	".HEIF": true,
 }
 
-// holds the outcome of a worker hashing job
+// stores hashing job results
 type Result struct {
 	Path string
 	Hash string
@@ -32,12 +35,12 @@ type Result struct {
 
 func main() {
 	startTime := time.Now()
-	// identify hash file location
+	//identify hash file location if included as a flag
 	hashFilePtr := flag.String("hashes", "", "Path to the text file containing known MD5 hashes")
 	flag.Parse()
 	hashFilePath := *hashFilePtr
 
-	//use os file explorer if hash file was not included with flag
+	//use file explorer if hash file was not included with flag
 	if hashFilePath == "" {
 		fmt.Println("[*] Waiting for file selection...")
 		//open given OS file explorer.
@@ -169,8 +172,8 @@ func main() {
 			fmt.Printf("[!] Crawler error on drive %s: %v\n", dir, err)
 		}
 	}
-	//cleanup/shutdown step
-	close(jobs)    //tell workers no more incoming jobs
+	//cleanup
+	close(jobs)    //no more incoming jobs
 	wg.Wait()      //wait until workers are done hashing
 	close(results) //tell matcher no more incoming results
 	<-matcherDone  //wait until matcher is done writing
