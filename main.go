@@ -13,7 +13,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-
 	"github.com/ncruces/zenity"
 )
 
@@ -26,7 +25,7 @@ var TargetExtensions = map[string]bool{
 	".HEIF": true,
 }
 
-//stores hashing job results
+//struct to store hashing job results
 type Result struct {
 	Path string
 	Hash string
@@ -126,7 +125,7 @@ func main() {
 				//check mem. map for a hit
 				if knownHashes[res.Hash] {
 					matchCount++
-					msg := fmt.Sprintf("[MATCH] %s -> %s\n", res.Hash, res.Path)
+					msg := fmt.Sprintf("[MATCH IDENTIFIED] %s -> %s\n", res.Hash, res.Path)
 
 					//clear the current live progress line
 					fmt.Printf("\r%-80s\r", "")
@@ -140,8 +139,8 @@ func main() {
 				fmt.Printf("\r[*] Scanning... Files Processed: %d | Matches Found: %d", filesScanned, matchCount)
 			}
 		}
-	}()
-
+	}
+	
 	//start the directory crawler
 	targetDirs := getRootDirectories()
 	fmt.Printf("[*] Starting scan on roots: %v using %d workers...\n", targetDirs, numWorkers)
