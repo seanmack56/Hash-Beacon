@@ -17,7 +17,7 @@ import (
 	"github.com/ncruces/zenity"
 )
 
-// file types that workers will go for.
+//file types that workers will go for.
 var TargetExtensions = map[string]bool{
 	".jpg": true, ".jpeg": true, ".png": true,
 	".mp4": true, ".avi": true, ".mkv": true,
@@ -26,7 +26,7 @@ var TargetExtensions = map[string]bool{
 	".HEIF": true,
 }
 
-// stores hashing job results
+//stores hashing job results
 type Result struct {
 	Path string
 	Hash string
@@ -64,7 +64,7 @@ func main() {
 		hashFilePath = file
 	}
 
-	//ensure hash file exists
+	//check that hash file exists
 	if _, err := os.Stat(hashFilePath); os.IsNotExist(err) {
 		fmt.Printf("[!] Error: The file '%s' does not exist. Press Enter to exit.\n", hashFilePath)
 		bufio.NewReader(os.Stdin).ReadBytes('\n')
@@ -161,7 +161,7 @@ func main() {
 			if info.IsDir() {
 				return nil
 			}
-			// Check extension
+			//check file extension
 			ext := strings.ToLower(filepath.Ext(path))
 			if TargetExtensions[ext] {
 				jobs <- path //worker sent to queue
